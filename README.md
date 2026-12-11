@@ -4,13 +4,26 @@ Attendly is a classroom attendance app. Teachers open a QR session for a class, 
 
 I built Attendly for a university DevSecOps course to practice web authorization, database permissions, and automated security checks. This portfolio edition uses fresh infrastructure and synthetic examples.
 
-[Try the live demo](https://attendly-portfolio.vercel.app/login) · [Run locally](#run-locally) · [Try a check-in](#try-a-check-in) · [Security design](#security-design) · [Verification](#verification)
+[Try the live demo](https://attendly-portfolio.vercel.app/login) · [Run locally](#run-locally) · [Try a check-in locally](#try-a-check-in-locally) · [Security design](#security-design) · [Verification](#verification)
 
 ![Attendly landing page with a sample QR attendance session](docs/landing-page.png)
 
 ## Live demo
 
-Choose **Teacher demo** or **Student demo** to open the shared DevSecOps Lab class. Use separate browser sessions to generate a QR code as the teacher and check in as the student. The class, schedule, and enrollment are preset. Signup is disabled on the live demo.
+Open the [Attendly demo](https://attendly-portfolio.vercel.app/login) and choose **Teacher demo** or **Student demo**. Both accounts use the shared **DEMO101 · DevSecOps Lab** sample class. The student is already enrolled, and the demo requires no signup or password.
+
+1. Open **Teacher demo** in a regular browser window and **Student demo** in a private window to keep the two sessions separate.
+2. As the teacher, open **QR Code**, select **DEMO101 · DevSecOps Lab**, and choose **Generate QR session**.
+3. As the student, open **Scan Check-In** and scan the code. To try it on one screen, copy the session ID and token from the teacher’s **View raw payload** panel, then paste them into **Manual check-in** and select **Submit check-in**.
+4. Find the check-in in the student’s **Attendance History** and in the teacher’s **Dashboard → Attendance logs**.
+
+### Teacher dashboard
+
+![Teacher dashboard showing the DevSecOps Lab sample class and attendance log controls](docs/teacher-dashboard.jpg)
+
+### Student dashboard
+
+![Student dashboard showing the QR scanner, manual check-in form, and Attendance History navigation](docs/student-dashboard.jpg)
 
 ## Run locally
 
@@ -44,7 +57,7 @@ Use Node.js 24, npm, a fresh Supabase project, and a dedicated Upstash Redis dat
 
 5. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000). The [API route index](http://localhost:3000/docs) is served by the application. The [OpenAPI JSON](http://localhost:3000/api/docs) can also be opened in an API client.
 
-## Try a check-in
+## Try a check-in locally
 
 1. Register two accounts and confirm each email. Use the [teacher setup guide](docs/teacher-setup.md) to assign the teacher role to one account. Keep the two accounts in separate browser sessions.
 2. As the teacher, create a class from the **Dashboard** and enroll the student by their verified email. You can also schedule meetings and review attendance from the teacher workspace.
