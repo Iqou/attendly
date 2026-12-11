@@ -17,6 +17,10 @@ Open the [Attendly demo](https://attendly-portfolio.vercel.app/login) and choose
 3. As the student, open **Scan Check-In** and scan the code. To try it on one screen, copy the session ID and token from the teacher’s **View raw payload** panel, then paste them into **Manual check-in** and select **Submit check-in**.
 4. Find the check-in in the student’s **Attendance History** and in the teacher’s **Dashboard → Attendance logs**.
 
+### QR check-in walkthrough
+
+![Demo teacher generates a QR code, the student checks in manually, and the new record appears in Attendance History](docs/qr-check-in-demo.gif)
+
 ### Teacher dashboard
 
 ![Teacher dashboard showing the DevSecOps Lab sample class and attendance log controls](docs/teacher-dashboard.jpg)
