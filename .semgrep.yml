@@ -1,0 +1,10 @@
+rules:
+  - id: privileged-database-client-in-route
+    pattern: createSupabaseAdminClient(...)
+    message: Route handlers must authenticate and delegate privileged queries to a repository.
+    languages: [typescript, javascript]
+    severity: ERROR
+    paths:
+      include:
+        - src/app/**
+        - src/proxy.ts
