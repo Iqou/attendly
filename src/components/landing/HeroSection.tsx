@@ -5,7 +5,7 @@ const qrCells = Array.from({ length: 81 }, (_, index) =>
   index % 2 === 0 || index % 5 === 0 || index % 11 === 0
 );
 
-export default function HeroSection() {
+export default function HeroSection({ demoMode }: { demoMode: boolean }) {
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_12%_16%,rgba(14,165,233,0.16),transparent_35%),radial-gradient(circle_at_84%_24%,rgba(251,191,36,0.18),transparent_36%),linear-gradient(180deg,#f8fafc_0%,#ffffff_70%)]" />
@@ -26,17 +26,17 @@ export default function HeroSection() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href={landingContent.hero.primaryCta.href}
+              href={demoMode ? "/login" : landingContent.hero.primaryCta.href}
               className="rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-500"
             >
-              {landingContent.hero.primaryCta.label}
+              {demoMode ? "Try the demo" : landingContent.hero.primaryCta.label}
             </Link>
-            <Link
+            {!demoMode && <Link
               href={landingContent.hero.secondaryCta.href}
               className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
             >
               {landingContent.hero.secondaryCta.label}
-            </Link>
+            </Link>}
           </div>
 
           <div className="mt-10 grid gap-3 sm:grid-cols-3">

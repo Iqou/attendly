@@ -89,7 +89,7 @@ export function buildOpenApiSpec() {
       "/api/auth/register": {
         post: {
           tags: ["Auth"],
-          summary: "Register a student or teacher account",
+          summary: "Register a student account in a deployment that allows signup",
           requestBody: {
             required: true,
             content: {
@@ -101,6 +101,31 @@ export function buildOpenApiSpec() {
           responses: {
             202: { description: "Confirmation email requested" },
             400: { description: "Validation error" },
+          },
+        },
+      },
+      "/api/auth/demo": {
+        post: {
+          tags: ["Auth"],
+          summary: "Sign in to a preset account when demo mode is enabled",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["role"],
+                  additionalProperties: false,
+                  properties: { role: { type: "string", enum: ["teacher", "student"] } },
+                },
+              },
+            },
+          },
+          responses: {
+            200: { description: "Demo session created" },
+            400: { description: "Validation error" },
+            404: { description: "Demo mode disabled" },
+            429: { description: "Rate limit exceeded" },
           },
         },
       },

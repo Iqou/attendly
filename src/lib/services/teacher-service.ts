@@ -4,6 +4,7 @@ import { classRepository } from "@/lib/repositories/class-repository";
 import { attendanceRepository } from "@/lib/repositories/attendance-repository";
 import { profileRepository } from "@/lib/repositories/profile-repository";
 import { scheduleRepository } from "@/lib/repositories/schedule-repository";
+import { requireEditableClassSetup } from "@/lib/demo";
 import { AppError } from "@/lib/http";
 import { logEvent } from "@/lib/logging";
 import { generateQrToken } from "@/lib/security";
@@ -67,6 +68,7 @@ async function ensureTeacherOwnsClass(actor: AuthContext, classId: string) {
 
 export async function createClass(actor: AuthContext, payload: unknown) {
   ensureTeacher(actor);
+  requireEditableClassSetup();
   const parsed = createClassSchema.safeParse(payload);
 
   if (!parsed.success) {
@@ -87,6 +89,7 @@ export async function listClasses(actor: AuthContext) {
 
 export async function createSchedule(actor: AuthContext, payload: unknown) {
   ensureTeacher(actor);
+  requireEditableClassSetup();
   const parsed = createScheduleSchema.safeParse(payload);
 
   if (!parsed.success) {
@@ -247,6 +250,7 @@ export async function rotateAttendanceSessionToken(actor: AuthContext, payload: 
 
 export async function enrollStudent(actor: AuthContext, payload: unknown) {
   ensureTeacher(actor);
+  requireEditableClassSetup();
   const parsed = enrollStudentSchema.safeParse(payload);
 
   if (!parsed.success) {

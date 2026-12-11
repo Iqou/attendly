@@ -4,9 +4,13 @@ Attendly is a classroom attendance app. Teachers open a QR session for a class, 
 
 I built Attendly for a university DevSecOps course to practice web authorization, database permissions, and automated security checks. This portfolio edition uses fresh infrastructure and synthetic examples.
 
-[Run locally](#run-locally) · [Try a check-in](#try-a-check-in) · [Security design](#security-design) · [Verification](#verification)
+[Try the live demo](https://attendly-portfolio.vercel.app/login) · [Run locally](#run-locally) · [Try a check-in](#try-a-check-in) · [Security design](#security-design) · [Verification](#verification)
 
 ![Attendly landing page with a sample QR attendance session](docs/landing-page.png)
+
+## Live demo
+
+Choose **Teacher demo** or **Student demo** to open the shared DevSecOps Lab class. Use separate browser sessions to generate a QR code as the teacher and check in as the student. The class, schedule, and enrollment are preset. Signup is disabled on the live demo.
 
 ## Run locally
 

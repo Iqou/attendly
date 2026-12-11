@@ -6,16 +6,19 @@ import Navbar from "@/components/landing/Navbar";
 import SecuritySection from "@/components/landing/SecuritySection";
 import WorkflowSection from "@/components/landing/WorkflowSection";
 
+import { isDemoMode } from "@/lib/demo";
+
 export default function HomePage() {
+  const demoMode = isDemoMode();
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
+      <Navbar demoMode={demoMode} />
       <main>
-        <HeroSection />
+        <HeroSection demoMode={demoMode} />
         <FeaturesSection />
         <WorkflowSection />
         <SecuritySection />
-        <CtaSection />
+        <CtaSection demoMode={demoMode} />
       </main>
       <Footer />
     </div>

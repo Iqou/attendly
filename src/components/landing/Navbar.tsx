@@ -5,9 +5,9 @@ import { landingContent } from "@/content/landing";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function Navbar() {
+export default function Navbar({ demoMode }: { demoMode: boolean }) {
   const router = useRouter();
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [dashboard, setDashboard] = useState<string | null>(null);
 
   useEffect(() => {
     async function checkLoginStatus() {
@@ -15,7 +15,7 @@ export default function Navbar() {
         const response = await fetch("/api/auth/me", { cache: "no-store" });
         const result = await response.json();
         if (response.ok && result?.ok) {
-          setIsLoggedIn(true);
+          setDashboard(result.data.role === "teacher" ? "/teacher/dashboard" : "/student/dashboard");
         }
       } catch {
         // ignore, user is not logged in
@@ -26,7 +26,7 @@ export default function Navbar() {
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    setIsLoggedIn(false);
+    setDashboard(null);
     router.push("/");
   }
 
@@ -65,10 +65,10 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {isLoggedIn ? (
+          {dashboard ? (
             <>
               <Link
-                href="/login"
+                href={dashboard}
                 className="hidden text-sm font-medium text-slate-700 transition hover:text-slate-950 sm:inline"
               >
                 Dashboard
@@ -81,6 +81,10 @@ export default function Navbar() {
                 Logout
               </button>
             </>
+          ) : demoMode ? (
+            <Link href="/login" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700">
+              Try demo
+            </Link>
           ) : (
             <>
               <Link

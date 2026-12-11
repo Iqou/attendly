@@ -4,33 +4,30 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export default function LoginForm({ confirmation }: { confirmation: "success" | "failed" | undefined }) {
+import type { Role } from "@/lib/types";
+
+export default function LoginForm({ confirmation, demoMode }: { confirmation?: "success" | "failed"; demoMode: boolean }) {
   const router = useRouter();
 
-  const [role, setRole] = useState<"student" | "teacher">("student");
+  const [role, setRole] = useState<Role>("student");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [pendingRole, setPendingRole] = useState<Role | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const roleLabel = role === "student" ? "Student" : "Teacher";
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function signIn(selectedRole: Role) {
     setError(null);
-    setIsLoading(true);
+    setPendingRole(selectedRole);
 
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(demoMode ? "/api/auth/demo" : "/api/auth/login", {
         method: "POST",
         headers: {
           "content-type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          password,
-          role,
-        }),
+        body: JSON.stringify(demoMode ? { role: selectedRole } : { email, password, role: selectedRole }),
       });
 
       const result = await response.json();
@@ -40,7 +37,7 @@ export default function LoginForm({ confirmation }: { confirmation: "success" | 
         return;
       }
 
-      const resolvedRole = result?.data?.user?.role;
+      const resolvedRole = demoMode ? result.data.role : result.data.user.role;
 
       if (resolvedRole === "teacher") {
         router.push("/teacher/dashboard");
@@ -51,8 +48,40 @@ export default function LoginForm({ confirmation }: { confirmation: "success" | 
     } catch {
       setError("Network error. Please try again.");
     } finally {
-      setIsLoading(false);
+      setPendingRole(null);
     }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void signIn(role);
+  }
+
+  if (demoMode) {
+    const demoRoles = [
+      { role: "teacher" as const, label: "Teacher", description: "Open a QR session and review attendance." },
+      { role: "student" as const, label: "Student", description: "See your class, scan a code, and check your history." },
+    ];
+    return (
+      <main className="min-h-screen bg-slate-50 px-6 py-16">
+        <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <h1 className="text-3xl font-semibold text-slate-900">Try Attendly</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">Choose a role to explore a shared sample class. No signup required.</p>
+          <div className="mt-6 space-y-3">
+            {demoRoles.map(({ role, label, description }) => (
+              <button key={role} type="button" disabled={pendingRole !== null} onClick={() => void signIn(role)}
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-sky-400 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:opacity-60">
+                <span className="block text-sm font-semibold text-slate-900">{pendingRole === role ? "Opening…" : label + " demo"}</span>
+                <span className="mt-1 block text-sm text-slate-600">{description}</span>
+              </button>
+            ))}
+          </div>
+          {error && <p role="alert" className="mt-4 text-sm font-medium text-rose-600">{error}</p>}
+          <p className="mt-5 text-xs leading-5 text-slate-500">To try a check-in, open Teacher and Student in separate browser sessions.</p>
+          <Link href="/" className="mt-5 inline-block text-sm font-semibold text-sky-700 hover:text-sky-600">Back to landing page</Link>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -127,10 +156,10 @@ export default function LoginForm({ confirmation }: { confirmation: "success" | 
 
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={pendingRole !== null}
             className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-400"
           >
-            {isLoading ? "Logging in..." : `Login as ${roleLabel}`}
+            {pendingRole !== null ? "Logging in..." : `Login as ${roleLabel}`}
           </button>
         </form>
 
